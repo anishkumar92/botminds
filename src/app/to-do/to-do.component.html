@@ -1,0 +1,100 @@
+<div class="todo-container">
+    <h1>Todo List</h1>
+    
+    <div class="add-todo-form">
+        <h4>Add New Item</h4>
+        <div class="form-group">
+            <input 
+                type="text" 
+                [(ngModel)]="newItem.title" 
+                placeholder="Enter a new item"
+                class="form-control">
+            
+            <input 
+                type="text" 
+                [(ngModel)]="newItem.description" 
+                placeholder="Enter a description"
+                class="form-control">
+            
+            <input 
+                type="date" 
+                [(ngModel)]="newItem.dueDate" 
+                class="form-control">
+            
+            <button 
+                (click)="addTodo()" 
+                class="btn btn-primary">
+                Add
+            </button>
+        </div>
+    </div>
+
+    <ul class="todo-list">
+        <li *ngFor="let todo of todoList" 
+            [class.completed]="todo.isCompleted">
+            
+            <div *ngIf="todo.id === editId" class="edit-form">
+                <input 
+                    type="text" 
+                    [(ngModel)]="editItem.title" 
+                    class="form-control">
+                
+                <input 
+                    type="text" 
+                    [(ngModel)]="editItem.description" 
+                    class="form-control">
+                
+                <input 
+                    type="date" 
+                    [(ngModel)]="editItem.dueDate" 
+                    class="form-control">
+                
+                <div class="button-group">
+                    <button 
+                        (click)="updateTodo()" 
+                        class="btn btn-success">
+                        Update
+                    </button>
+                    
+                    <button 
+                        (click)="cancelEdit()" 
+                        class="btn btn-secondary">
+                        Cancel
+                    </button>
+                </div>
+            </div>
+
+            <div *ngIf="todo.id !== editId" class="todo-item">
+                <div class="todo-content">
+                    <input 
+                        type="checkbox" 
+                        [checked]="todo.isCompleted"
+                        (change)="toggleComplete(todo)"
+                        class="checkbox">
+                    
+                    <div class="todo-details">
+                        <h3>{{todo.title}}</h3>
+                        <p>{{todo.description}}</p>
+                        <span class="due-date">
+                            Due: {{todo.dueDate | date:'dd/MM/yyyy'}}
+                        </span>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button 
+                        (click)="editTodo(todo.id)" 
+                        class="btn btn-warning">
+                        Edit
+                    </button>
+                    
+                    <button 
+                        (click)="deleteTodo(todo.id)" 
+                        class="btn btn-danger">
+                        Delete
+                    </button>
+                </div>
+            </div>
+        </li>
+    </ul>
+</div>
